@@ -68,3 +68,6 @@
 
 /* Mobile sticky map: opaque full-width backing, including gap below navigation. */
 @media(max-width:700px){#international .atlas-stage{top:var(--mobile-header-height,48px);padding-top:6px;padding-bottom:5px;background:var(--paper);isolation:isolate}#international .atlas-stage::before{content:"";position:absolute;inset:0 -6vw;z-index:-1;background:var(--paper);pointer-events:none}}
+
+/* Education: consistent institutional marks alongside each heading. */
+#education .education-heading{display:flex;align-items:center;gap:12px;margin:0 0 6px;min-width:0}#education .education-heading h3{margin:0;min-width:0}#education .education-logo{display:block;flex:0 0 48px;width:48px;height:36px;object-fit:contain;object-position:center}#education .education-logo[hidden]{display:none}@media(max-width:700px){#education .education-heading{gap:10px}#education .education-logo{width:40px;height:32px;flex-basis:40px}}
