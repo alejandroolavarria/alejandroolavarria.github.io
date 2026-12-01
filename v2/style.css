@@ -65,3 +65,6 @@
 
 /* One map attribution only: retain MapLibre's linked source credits. */
 @media(max-width:700px){#international .atlas #journey-map .maplibregl-ctrl-attrib{font-size:9px;line-height:1.5;max-width:calc(100% - 10px)}#international .atlas-controls{bottom:36px}}
+
+/* Mobile sticky map: opaque full-width backing, including gap below navigation. */
+@media(max-width:700px){#international .atlas-stage{top:var(--mobile-header-height,48px);padding-top:6px;padding-bottom:5px;background:var(--paper);isolation:isolate}#international .atlas-stage::before{content:"";position:absolute;inset:0 -6vw;z-index:-1;background:var(--paper);pointer-events:none}}
