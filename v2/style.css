@@ -77,3 +77,6 @@
 
 /* Editorial hero: balanced portrait, preserve mobile composition. */
 .hero .portrait{border:1px solid rgba(220,228,235,.48)}@media(min-width:1001px){.hero-inner{grid-template-columns:minmax(0,1fr) 204px;align-items:center}.hero .portrait{align-self:center}}@media(min-width:701px) and (max-width:1000px){.hero-inner{grid-template-columns:minmax(0,1fr) 150px;align-items:center}.hero .portrait{align-self:center}}
+
+/* Authentic sailing and society photographs */
+.personal .sailing-photo{margin:14px 0 0}.sailing-photo a,.society-photo a{display:block}.sailing-photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 76%;border-radius:3px}.society-photo{margin:26px 0 32px}.society-photo img{display:block;width:100%;height:auto;border-radius:4px}.society-photo figcaption{font-size:12px;color:var(--muted);margin-top:8px}@media(max-width:700px){.sailing-photo img{max-height:280px;object-position:center 78%}}
