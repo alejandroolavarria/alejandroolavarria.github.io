@@ -29,3 +29,19 @@ html[data-locale=zh-CN] body{font-family:var(--body),"Microsoft YaHei","PingFang
 @media(max-width:700px){#projects{margin:12px -10px;padding:28px 14px;border-radius:10px}#projects .projects,#projects .project-featured,.project-next-grid{grid-template-columns:1fr}#projects .project-featured .project-banner{min-height:0;aspect-ratio:2/1}#projects .project-next a{transform:none}}
 @media(prefers-reduced-motion:no-preference){.hero h1{animation:phase-one-enter .55s ease-out both}.hero .role{animation:phase-one-enter .55s .08s ease-out both}.metrics .metric{animation:phase-one-enter .55s .12s ease-out both}@keyframes phase-one-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}}
 @media print{#projects{background:white;color:black}#projects .project{background:white;color:black}#projects .project h3,#projects .project p,#projects .intro,#projects .note,#projects .section-head h2{color:black}}
+
+/* Motion refinement: progressive enhancement, no hidden content by default. */
+@media(prefers-reduced-motion:no-preference){
+ .motion-ready .reveal-pending{opacity:0;transform:translateY(12px)}
+ .motion-ready .reveal-pending.reveal-visible{opacity:1;transform:translateY(0);transition:opacity .48s ease,transform .48s cubic-bezier(.2,.7,.2,1);transition-delay:var(--reveal-delay,0ms)}
+ .motion-ready .reveal-pending:focus-within{opacity:1;transform:none;transition:none}
+ .project-banner img,.project-next img{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+ @media(hover:hover) and (pointer:fine){#projects .project:hover .project-banner img,.project-next a:hover img{transform:scale(1.035)}}
+ .hero-text-link,.lead-project-link,.project-page>a:first-of-type{text-decoration:none;background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-position:0 100%;background-repeat:no-repeat;transition:background-size .25s ease}
+ .hero-text-link:hover,.lead-project-link:hover,.project-page>a:first-of-type:hover,.hero-text-link:focus-visible,.lead-project-link:focus-visible{background-size:100% 1px}
+ .motion-arrow{display:inline-block;flex:none;margin-inline-start:5px;transition:transform .22s ease}
+ a:hover .motion-arrow,a:focus-visible .motion-arrow{transform:translate(2px,-2px)}
+ a:hover .motion-arrow.down,a:focus-visible .motion-arrow.down{transform:translateY(3px)}
+}
+@media(prefers-reduced-motion:reduce){.motion-ready .reveal-pending{opacity:1!important;transform:none!important;transition:none!important}.motion-arrow{transition:none}}
+@media print{.motion-ready .reveal-pending{opacity:1!important;transform:none!important;transition:none!important}}
