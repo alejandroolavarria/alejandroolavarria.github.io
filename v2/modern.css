@@ -10,3 +10,38 @@ body{font-family:var(--body);font-size:15px;line-height:1.7}
 html[data-locale=zh-CN] body{font-family:var(--body),"Microsoft YaHei","PingFang SC",sans-serif}html[data-locale=ar] body{font-family:var(--body),Tahoma,Arial,sans-serif}
 @media(max-width:700px){.hero h1{font-size:clamp(38px,10vw,48px)}.section-head h2{font-size:clamp(27px,7vw,36px)}.sidebar nav a{border-radius:3px}.section-head .eyebrow:before{display:none}}
 @media(prefers-reduced-motion:reduce){#projects .project:hover,#projects .project:focus-within{transform:none}}
+
+/* Phase 1: editorial project showcase, scoped independently of the atlas. */
+.hero .actions{align-items:center}.hero .actions .hero-text-link{font-size:12px;color:#dbeafe;text-decoration:underline;text-underline-offset:4px;padding:6px 0}.hero .actions .hero-text-link:hover{color:#fff}
+#projects{position:relative;isolation:isolate;color:#eef5ff;padding:44px 26px;margin:24px -26px;border:0;border-radius:14px;background:radial-gradient(ellipse at 90% 0%,#1d3a62 0%,transparent 48%),#101e32}
+#projects .section-head h2{color:#fff}#projects .section-head .eyebrow{color:#92c5ff}#projects .intro,#projects .note{color:#bdcde1}#projects .note{border-color:#526b8c;margin-bottom:0}
+#projects .projects{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#projects .project{background:#192d48;border:1px solid #36516f;box-shadow:none;color:#f1f6ff}
+#projects .project h3{color:#fff}#projects .project p{color:#c3d3e8}#projects .project .eyebrow,#projects .project-feature-label{color:#9ccaff}
+#projects .project-body{padding:18px}#projects .project .tags span{background:#263f60;color:#d1e5ff}#projects .project .link{background:#233f61;color:#e2edff;border-color:#45688e;line-height:1.5}#projects .project:hover .link,#projects .project:focus-within .link{background:#345981;color:#fff}
+#projects .project:hover,#projects .project:focus-within{border-color:#78aaf8;box-shadow:0 10px 30px #0003}
+#projects .project-featured{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:stretch;border-color:#6e9fe0;background:linear-gradient(125deg,#233e60,#182c46)}
+#projects .project-featured .project-banner{height:100%;aspect-ratio:auto;min-height:240px;display:flex;align-items:center;background:#0c1828}#projects .project-featured .project-banner img{height:auto;width:100%;object-fit:contain}
+#projects .project-featured .project-body{padding:clamp(20px,3vw,34px)}#projects .project-featured h3{font-size:clamp(24px,3vw,36px);line-height:1.12}#projects .project-featured .link{background:#2763d6;color:#fff;border-color:#72a6ff}#projects .project-featured:hover .link,#projects .project-featured:focus-within .link{background:#3575eb}
+#projects .project-impact{color:#c5d7ed;gap:18px}#projects .project-impact strong{color:#a6d0ff;font-size:30px}
+.project-next{padding:28px 0;border-top:1px solid var(--line);margin-top:40px}.project-next h2{margin:0 0 16px}.project-next-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.project-next a{display:flex;flex-direction:column;gap:8px;text-decoration:none;border:1px solid var(--line);border-radius:8px;background:#fff;padding:12px;color:var(--ink);font-weight:650;line-height:1.4;transition:border-color .2s,transform .2s}.project-next a:hover{border-color:#2563eb;transform:translateY(-2px)}.project-next img{width:100%;aspect-ratio:2/1;object-fit:contain;background:#0d1726;border-radius:4px}.project-next small{color:#245ac7;font-weight:500}
+@media(max-width:1100px){#projects .projects{grid-template-columns:repeat(2,minmax(0,1fr))}#projects .project-featured{grid-column:1/-1}}
+@media(max-width:700px){#projects{margin:12px -10px;padding:28px 14px;border-radius:10px}#projects .projects,#projects .project-featured,.project-next-grid{grid-template-columns:1fr}#projects .project-featured .project-banner{min-height:0;aspect-ratio:2/1}#projects .project-next a{transform:none}}
+@media(prefers-reduced-motion:no-preference){.hero h1{animation:phase-one-enter .55s ease-out both}.hero .role{animation:phase-one-enter .55s .08s ease-out both}.metrics .metric{animation:phase-one-enter .55s .12s ease-out both}@keyframes phase-one-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}}
+@media print{#projects{background:white;color:black}#projects .project{background:white;color:black}#projects .project h3,#projects .project p,#projects .intro,#projects .note,#projects .section-head h2{color:black}}
+
+/* Motion refinement: progressive enhancement, no hidden content by default. */
+@media(prefers-reduced-motion:no-preference){
+ .motion-ready .reveal-pending{opacity:0;transform:translateY(12px)}
+ .motion-ready .reveal-pending.reveal-visible{opacity:1;transform:translateY(0);transition:opacity .48s ease,transform .48s cubic-bezier(.2,.7,.2,1);transition-delay:var(--reveal-delay,0ms)}
+ .motion-ready .reveal-pending:focus-within{opacity:1;transform:none;transition:none}
+ .project-banner img,.project-next img{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+ @media(hover:hover) and (pointer:fine){#projects .project:hover .project-banner img,.project-next a:hover img{transform:scale(1.035)}}
+ .hero-text-link,.lead-project-link,.project-page>a:first-of-type{text-decoration:none;background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-position:0 100%;background-repeat:no-repeat;transition:background-size .25s ease}
+ .hero-text-link:hover,.lead-project-link:hover,.project-page>a:first-of-type:hover,.hero-text-link:focus-visible,.lead-project-link:focus-visible{background-size:100% 1px}
+ .motion-arrow{display:inline-block;flex:none;margin-inline-start:5px;transition:transform .22s ease}
+ a:hover .motion-arrow,a:focus-visible .motion-arrow{transform:translate(2px,-2px)}
+ a:hover .motion-arrow.down,a:focus-visible .motion-arrow.down{transform:translateY(3px)}
+}
+@media(prefers-reduced-motion:reduce){.motion-ready .reveal-pending{opacity:1!important;transform:none!important;transition:none!important}.motion-arrow{transition:none}}
+@media print{.motion-ready .reveal-pending{opacity:1!important;transform:none!important;transition:none!important}}
