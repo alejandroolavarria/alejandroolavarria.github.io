@@ -3,3 +3,27 @@
 @media(max-width:900px){.project-shell{display:block}.project-toc{position:static;max-height:none;margin:18px 0 0;border:1px solid var(--line);background:white;border-radius:7px;padding:10px 14px}.project-shell .project-page{padding-top:22px}.project-toc nav{max-height:220px;overflow:auto}}
 @media(max-width:480px){.project-top-inner{gap:9px;padding:9px 11px}.project-top .back-portfolio{font-size:11px}.project-top .project-brand{font-size:22px}.project-top .top-cv{font-size:12px}.project-top summary{padding:5px;font-size:12px}.project-top .language-toggle{max-width:78px}.project-sequence-grid a{padding:10px;font-size:13px}.project-top .project-top-spacer{min-width:0;flex:1}}
 @media print{.project-top,.project-toc,.project-sequence,.project-skip{display:none}.project-shell{display:block;padding:0}}
+
+/* Final editorial project layout: a quiet reading rail, one destination gallery. */
+.project-top{position:fixed;inset:0 0 auto;z-index:100;box-shadow:0 2px 12px #0d172615}
+.project-shell{--project-header-height:64px;padding-top:var(--project-header-height);grid-template-columns:minmax(0,1fr) 188px;gap:clamp(32px,4vw,64px);max-width:1280px}
+.project-shell .project-page{grid-column:1;grid-row:1;max-width:900px;padding-top:42px}
+.project-toc{grid-column:2;grid-row:1;top:calc(var(--project-header-height) + 46px);margin-top:46px;max-height:calc(100dvh - var(--project-header-height) - 76px);padding:0 0 0 16px;border-left:1px solid var(--line);font-size:12px;overflow:auto}
+.project-toc summary{list-style:none;font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:#52647a;font-weight:700;cursor:default}
+.project-toc summary::-webkit-details-marker{display:none}
+.project-toc nav{border:0;margin-top:14px}
+.project-toc a{padding:7px 0 7px 11px;margin-left:-17px;border-left:2px solid transparent;line-height:1.5;border-radius:0;background:none}
+.project-toc a[aria-current=location]{background:none;border-left-color:#2563eb;color:#245ac7}
+.project-toc a:hover{color:#245ac7}
+.project-page h1,.project-page h2,#project-content{scroll-margin-top:calc(var(--project-header-height) + 24px)}
+.project-page .project-next{margin-top:28px;padding:28px 22px;background:#101e32;color:#eef5ff;border:0;border-radius:12px}
+.project-next .project-next-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.project-next .project-next-heading h2{color:#fff;margin:0}
+.project-next .project-all{font-size:12px;color:#b9d8ff;text-decoration:none;font-weight:600}
+.project-next .project-next-grid a{background:#192d48;border:1px solid #36516f;color:#fff;padding:10px;gap:8px;font-size:13px}
+.project-next .project-next-grid a:hover,.project-next .project-next-grid a:focus-visible{border-color:#82b7ff;transform:none}
+.project-next .project-next-grid small{color:#a9c9ef}
+.project-top .portfolio-language select.language-toggle{min-width:0!important;width:104px;max-width:100%}
+@media(max-width:1000px){.project-shell{display:flex;flex-direction:column;gap:0;padding-top:var(--project-header-height)}.project-toc{order:0;position:static;border:1px solid var(--line);border-radius:7px;padding:10px 14px;margin:18px 0 0;max-height:none;background:white;width:100%}.project-toc summary{cursor:pointer;list-style:revert}.project-toc summary::-webkit-details-marker{display:revert}.project-toc nav{max-height:220px;overflow:auto;margin-top:8px}.project-toc a{margin-left:0}.project-shell .project-page{order:1;padding-top:22px}.project-next .project-next-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.project-top-inner{gap:6px;padding:8px 10px;min-height:52px}.project-top .project-brand{font-size:21px}.project-top .back-portfolio{font-size:11px;white-space:normal}.project-top .top-cv{font-size:11px}.project-top .portfolio-language select.language-toggle{width:75px;font-size:11px}.project-top summary{font-size:11px;padding:4px}.project-top .project-menu{right:-50px}.project-page .project-next{padding:18px 14px}.project-next .project-next-grid{grid-template-columns:1fr}.project-next .project-next-grid a{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;gap:4px 10px}.project-next .project-next-grid img{grid-row:span 2}.project-next .project-next-grid small{align-self:start}}
+@media print{.project-shell{padding-top:0}.project-page .project-next{background:white;color:black}.project-next .project-next-heading h2{color:black}}
