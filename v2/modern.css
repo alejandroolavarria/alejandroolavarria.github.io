@@ -53,3 +53,6 @@ html[data-locale=zh-CN] body{font-family:var(--body),"Microsoft YaHei","PingFang
 @media(min-width:1001px){.hero .hero-inner{grid-template-columns:minmax(0,1fr) 204px;gap:42px;align-items:center}.hero .portrait{justify-self:end;align-self:center;margin-right:clamp(0px,1.4vw,24px)}}
 @media(min-width:701px) and (max-width:1000px){.hero .hero-inner{grid-template-columns:minmax(0,1fr) 150px;gap:24px;align-items:center}}
 @media(max-width:700px){.hero .portrait{width:105px;aspect-ratio:4/5;margin:0}}
+
+/* Secondary corporate affiliation, distinct from the role accent. */
+#experience .company-affiliation{font-size:13px;line-height:1.5;color:var(--muted);font-weight:400;font-style:italic;margin:2px 0 5px}
