@@ -1,0 +1,92 @@
+/* Homepage-only featured UIAS project. Source render remains unmodified. */
+#projects .project.uias-cinematic {
+  grid-column:1/-1;
+  display:grid;
+  grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);
+  align-items:stretch;
+  overflow:hidden;
+  border:1px solid #405161;
+  border-radius:11px;
+  background:#101f2d;
+  box-shadow:0 12px 30px #08142124;
+  isolation:isolate;
+}
+#projects .uias-cinematic .uias-feature-visual{
+  position:relative;display:block;min-height:320px;aspect-ratio:auto;height:auto;
+  overflow:hidden;background:#1f3546;
+}
+#projects .uias-cinematic .uias-feature-visual>img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:70% 50%;aspect-ratio:auto;
+  transform:none;transition:none;
+}
+#projects .uias-cinematic .uias-feature-visual::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(0deg,rgba(8,20,30,.76) 0%,transparent 28%),
+    linear-gradient(270deg,rgba(16,31,45,.48) 0%,transparent 22%);
+}
+#projects .uias-cinematic .uias-brand-lockup{
+  position:absolute;z-index:2;inset-block-start:18px;inset-inline-start:18px;
+  display:flex;align-items:center;gap:10px;padding:8px 12px;
+  background:#101e2ce8;border:1px solid #dce8f02b;border-radius:6px;color:#fff;
+  max-width:calc(100% - 36px);
+}
+#projects .uias-cinematic .uias-brand{
+  display:flex;align-items:center;gap:7px;line-height:1.15;font-size:10px;font-weight:650;
+  white-space:nowrap;
+}
+#projects .uias-cinematic .uias-brand-mark{
+  background-image:url("/v2/assets/Eagle%20Ray_%20Innovaci%C3%B3n%20Aeroespacial%20Humanitaria.png");
+  background-repeat:no-repeat;background-size:887px 443.5px;
+  display:block;flex:none;mix-blend-mode:screen;
+}
+#projects .uias-cinematic .uias-society-mark{width:78px;height:42px;background-position:-45px -30px}
+#projects .uias-cinematic .uias-kwf-mark{width:30px;height:46px;background-position:-258px -28px}
+#projects .uias-cinematic .uias-brand-cross{font-size:14px;color:#b5c3cf}
+#projects .uias-cinematic .uias-project-labels{
+  position:absolute;z-index:2;inset-inline:18px;inset-block-end:17px;
+  display:flex;justify-content:flex-start;align-items:center;gap:12px;
+  padding:0;width:auto;background:none;color:#f0f5f9;font-size:11px;letter-spacing:.04em;
+}
+#projects .uias-cinematic .uias-project-labels span+span{border-color:#e1e9f073}
+#projects .uias-cinematic .project-body{
+  padding:clamp(20px,2.4vw,36px);display:flex;flex-direction:column;justify-content:center;min-width:0;
+  background:linear-gradient(120deg,#101f2d,#1b3141);
+}
+#projects .uias-cinematic .eyebrow{color:#a6c2d5;margin-bottom:8px}
+#projects .uias-cinematic h3{font-size:clamp(27px,3vw,39px);line-height:1.08;color:#fff;margin:0 0 12px}
+#projects .uias-cinematic .project-body p{color:#d0dde6;font-size:clamp(14px,1.15vw,16px);line-height:1.62;margin:0 0 19px}
+#projects .uias-cinematic .project-impact{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
+ padding:13px 0;margin:0 0 17px;border-block:1px solid #c1d5e22b;
+}
+#projects .uias-cinematic .project-impact>span{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;color:#d0dce5;line-height:1.25;font-size:11px}
+#projects .uias-cinematic .project-impact>span+span{border-inline-start:1px solid #c1d5e22b;padding-inline-start:10px}
+#projects .uias-cinematic .project-impact strong{color:#eaf3f9;font-size:clamp(25px,2.5vw,36px);line-height:1;font-weight:700;font-variant-numeric:tabular-nums}
+#projects .uias-cinematic .project-impact>span>span{overflow-wrap:anywhere}
+#projects .uias-cinematic .tags{gap:6px;margin:0 0 18px}
+#projects .uias-cinematic .tags span{color:#c9d9e3;border:1px solid #92aec03b;background:transparent;border-radius:4px;padding:5px 8px;font-size:11px}
+#projects .uias-cinematic .link{
+  align-self:flex-start;max-width:100%;display:inline-flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:11px 14px;background:#dce7ed;border:1px solid #dce7ed;color:#142a3b;border-radius:5px;font-weight:700;
+}
+#projects .uias-cinematic:hover .link,#projects .uias-cinematic:focus-within .link{background:#f0f5f8;border-color:#f0f5f8;color:#142a3b}
+#projects .uias-cinematic .link:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:1050px){
+  #projects .project.uias-cinematic{grid-template-columns:1fr}
+  #projects .uias-cinematic .uias-feature-visual{min-height:0;aspect-ratio:1376/768}
+  #projects .uias-cinematic .uias-feature-visual>img{object-position:center}
+  #projects .uias-cinematic .uias-feature-visual::after{background:linear-gradient(0deg,rgba(8,20,30,.72),transparent 30%)}
+}
+@media(max-width:480px){
+  #projects .uias-cinematic .project-body{padding:18px}
+  #projects .uias-cinematic .uias-brand-lockup{inset-block-start:10px;inset-inline-start:10px;gap:6px;padding:5px 7px;max-width:calc(100% - 20px)}
+  #projects .uias-cinematic .uias-brand{font-size:9px;gap:4px}
+  #projects .uias-cinematic .uias-society-mark{width:53px;height:29px;background-size:604px 302px;background-position:-30px -20px}
+  #projects .uias-cinematic .uias-kwf-mark{width:21px;height:32px;background-size:604px 302px;background-position:-176px -19px}
+  #projects .uias-cinematic .uias-project-labels{inset-inline:12px;inset-block-end:11px;font-size:10px}
+  #projects .uias-cinematic .project-impact{gap:7px}
+  #projects .uias-cinematic .project-impact>span+span{padding-inline-start:7px}
+  #projects .uias-cinematic .link{align-self:stretch}
+}
+@media print{#projects .uias-cinematic .project-body{background:#101f2d;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
