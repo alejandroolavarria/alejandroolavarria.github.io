@@ -1,11 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="144" height="120" viewBox="0 0 144 120" role="img" aria-labelledby="title">
-<title id="title">Cranfield Finance Club — original portfolio identity</title>
-<g fill="#173c34">
-<path d="M32 25H75L77 39H74C71 32 67 30 60 30H48V48H59C64 48 67 45 68 41H71V60H68C67 54 64 52 59 52H48V67C48 72 51 74 57 74V77H32V74C38 74 40 72 40 67V35C40 30 37 28 32 28Z"/>
-<path d="M109 26L111 43H108C104 32 97 29 90 29C77 29 70 39 70 51C70 65 78 74 90 74C98 74 104 70 110 63L113 66C106 74 99 78 89 78C72 78 61 67 61 52C61 36 73 24 89 24C97 24 102 27 106 29L107 26Z"/>
+<title id="title">Cranfield Finance Club — academic-style portfolio identity</title>
+<g fill="none" stroke="#234a3b" stroke-width="1.25">
+<path d="M44 7H100V37C100 53 89 63 72 70C55 63 44 53 44 37Z"/>
 </g>
-<path d="M45 83H99" stroke="#a88450" stroke-width="1.7"/>
-<g fill="#173c34" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif">
-<text x="72" y="98" font-size="14" font-weight="700" letter-spacing="2.4">FINANCE</text>
-<text x="72" y="110" font-size="9" font-family="Arial, Helvetica, sans-serif" font-weight="600" letter-spacing="3.3">CLUB</text>
-</g></svg>
+<path d="M48 11H96V37C96 50 86 59 72 65C58 59 48 50 48 37Z" fill="#234a3b"/>
+<path d="M51 14H93V37C93 48 85 56 72 62C59 56 51 48 51 37Z" fill="none" stroke="#b29b70" stroke-width=".65"/>
+<text x="72" y="46" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-size="27" text-anchor="middle" letter-spacing="-1">FC</text>
+<g fill="#234a3b" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif">
+<text x="72" y="88" font-size="10.8" font-weight="400" letter-spacing="2.2">CRANFIELD</text>
+<text x="72" y="104" font-size="15.8" font-weight="400">Finance Club</text>
+</g>
+<path d="M47 111H97" stroke="#b29b70" stroke-width="1"/>
+</svg>
