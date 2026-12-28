@@ -30,9 +30,20 @@
   }
   async function get(path, dates, extra={}, key=token){
     const u=new URL(path,API);
-    for(const [k,v] of Object.entries({...dates,...extra})) if(k!=='length') u.searchParams.set(k,String(v));
-    const r=await fetch(u,{headers:{Authorization:'Bearer '+key,Accept:'application/json'},cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(20000)});
-    if(!r.ok)throw new Error(r.status===401||r.status===403?'Clave no válida o sin permiso Read statistics.':'GoatCounter respondió HTTP '+r.status+'.');
+    for(const [k,v] of Object.entries({...dates,...extra})) if(k!=='length') {
+      // GoatCounter interprets date-only end values as midnight.
+      const dateOnly = typeof v==='string' && /^\d{4}-\d{2}-\d{2}$/.test(v);
+      u.searchParams.set(k,dateOnly&&k==='start'?v+'T00:00:00Z':dateOnly&&k==='end'?v+'T23:59:59Z':String(v));
+    }
+    const request = () => fetch(u,{headers:{Authorization:'Bearer '+key,Accept:'application/json','Content-Type':'application/json'},cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(20000)});
+    let r=await request();
+    // GoatCounter issue #948: first use of a new or idle token can return 404.
+    // Retry an idempotent read once, never change the token or ingest fake data.
+    if ([404,500,502,503,504].includes(r.status)) {
+      await new Promise(resolve=>setTimeout(resolve,700));
+      r=await request();
+    }
+    if(!r.ok)throw new Error(r.status===401||r.status===403?'Clave no válida o sin permiso Read statistics.':r.status===404?'GoatCounter sigue devolviendo HTTP 404 tras reintentar. Comprueba que la clave tenga acceso a alejandroolavarria.goatcounter.com y vuelve a conectar.':'GoatCounter respondió HTTP '+r.status+' ('+path+').');
     return r.json();
   }
   function pagePath(s){return String(s||'').split(/[?#]/)[0].replace(/^\/index\.html$/,'/');}
