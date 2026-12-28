@@ -3,6 +3,7 @@
   const $ = id => document.getElementById(id);
   const API = 'https://alejandroolavarria.goatcounter.com/api/v0/';
   const FLAG = 'portfolio-analytics-excluded';
+  const SAVED_KEY = 'portfolio-analytics-read-token-v1';
   const fmt = new Intl.NumberFormat('es-ES');
   const projects = [
     ['/v2/uav.html','uias','Cranfield UIAS'],
@@ -11,7 +12,7 @@
     ['/v2/markets.html','bloomberg','Bloomberg']
   ];
   const allPages = [['/','home','Portfolio'],...projects,['/v2/cv.html','cv','CV']];
-  let token = '', current = null, generation = 0, pending = false;
+  let token = '', current = null, generation = 0, pending = false, remember = false;
   const number = x => Math.max(0,Number(x)||0);
   const sum = xs => xs.reduce((a,b)=>a+number(b),0);
   const iso = date => date.toISOString().slice(0,10);
@@ -43,7 +44,7 @@
       await new Promise(resolve=>setTimeout(resolve,700));
       r=await request();
     }
-    if(!r.ok)throw new Error(r.status===401||r.status===403?'Clave no válida o sin permiso Read statistics.':r.status===404?'GoatCounter sigue devolviendo HTTP 404 tras reintentar. Comprueba que la clave tenga acceso a alejandroolavarria.goatcounter.com y vuelve a conectar.':'GoatCounter respondió HTTP '+r.status+' ('+path+').');
+    if(!r.ok){const error=new Error(r.status===401||r.status===403?'Clave no válida o sin permiso Read statistics.':r.status===404?'GoatCounter sigue devolviendo HTTP 404 tras reintentar. Comprueba que la clave tenga acceso a alejandroolavarria.goatcounter.com y vuelve a conectar.':'GoatCounter respondió HTTP '+r.status+' ('+path+').');error.httpStatus=r.status;throw error;}
     return r.json();
   }
   function pagePath(s){return String(s||'').split(/[?#]/)[0].replace(/^\/index\.html$/,'/');}
@@ -104,6 +105,15 @@
     if(more)throw new Error('Demasiadas rutas para este intervalo. Reduce las fechas.');
     return collected;
   }
+  function savedKey(){try{return localStorage.getItem(SAVED_KEY)||'';}catch{return '';}}
+  function forgetKey(){try{localStorage.removeItem(SAVED_KEY);return true;}catch{return false;}}
+  function savePreference(key){
+    try{
+      if(remember){localStorage.setItem(SAVED_KEY,key);$('remember-state').textContent='Clave recordada en este navegador.';}
+      else{localStorage.removeItem(SAVED_KEY);$('remember-state').textContent='Clave solo en memoria durante esta sesión.';}
+    }catch{$('remember-state').textContent='No se pudo actualizar el almacenamiento del navegador. Revisa sus permisos y datos del sitio.';}
+  }
+  function autoConnect(){const key=savedKey();if(!key||token||pending)return;remember=true;token=key;$('remember').checked=true;$('disconnect').disabled=false;load();}
   async function load(){
     if(!token||pending)return;
     const key=token,run=++generation;pending=true;$('refresh').disabled=true;document.querySelectorAll('[data-days],#start,#end').forEach(x=>x.disabled=true);$('error').textContent='';status('Consultando…');
@@ -118,31 +128,35 @@
       if(run!==generation)return;
       const dimensions=Object.fromEntries(kinds.map((k,i)=>[k,results[i+1].status==='fulfilled'?(results[i+1].value.stats||[]):null]));
       current={range:r,hits,previous:results[0].status==='fulfilled'?results[0].value:null,dimensions};
-      render(current);$('setup').hidden=true;$('token').value='';$('disconnect').disabled=false;$('export').disabled=false;
+      render(current);savePreference(key);$('setup').hidden=true;$('token').value='';$('disconnect').disabled=false;$('export').disabled=false;
       $('updated').textContent='Actualizado: '+new Date().toLocaleString('es-ES');status(Object.values(dimensions).some(x=>x===null)?'Conectado · datos parciales':'Conectado',true);
     }catch(error){
       if(run!==generation)return;
+      if(error.httpStatus===401||error.httpStatus===403){forgetKey();clear(false);$('remember-state').textContent='La clave anterior ya no es válida.';}
       $('setup').hidden=false;$('error').textContent=error instanceof TypeError?'No se pudo conectar con la API. Comprueba la red, bloqueadores y permisos.':error.message;
       status(current?'Últimos datos · error de actualización':'No conectado');
     }finally{if(run===generation){pending=false;$('refresh').disabled=!token;document.querySelectorAll('[data-days],#start,#end').forEach(x=>x.disabled=false);}}
   }
-  function clear(){
+  function clear(forget=true){
+    if(forget){const removed=forgetKey();$('remember-state').textContent=removed?'Clave olvidada en este navegador.':'No se pudo borrar el almacenamiento; borra los datos del sitio desde el navegador.';$('remember').checked=false;}
+    remember=false;
     generation++;pending=false;document.querySelectorAll('[data-days],#start,#end').forEach(x=>x.disabled=false);token='';current=null;$('token').value='';$('setup').hidden=false;$('error').textContent='';$('refresh').disabled=true;$('export').disabled=true;$('disconnect').disabled=true;status('Sin conexión');
     for(const id of ['visits','project-visits','cv','contact'])$(id).textContent='—';
     $('delta').textContent='Sin datos conectados';$('updated').textContent='Sin actualización';
     for(const id of ['chart','daily-table','project-list','pages','toprefs','locations','campaigns','systems','browsers','engagement-table','interactions','performance-table','languages'])replace(id,'Sin datos');
   }
-  $('connect').addEventListener('submit',e=>{e.preventDefault();if(pending)return;token=$('token').value.trim();if(token){$('token').value='';load();}});
-  $('refresh').addEventListener('click',load);$('disconnect').addEventListener('click',clear);
+  $('connect').addEventListener('submit',e=>{e.preventDefault();if(pending)return;token=$('token').value.trim();if(token){remember=$('remember').checked;$('token').value='';$('disconnect').disabled=false;load();}});
+  $('refresh').addEventListener('click',load);$('disconnect').addEventListener('click',()=>clear());
   document.querySelectorAll('[data-days]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-days]').forEach(x=>x.classList.toggle('selected',x===b));setDates(Number(b.dataset.days));load();}));
   for(const id of ['start','end'])$(id).addEventListener('change',()=>document.querySelectorAll('[data-days]').forEach(b=>b.classList.remove('selected')));
   const csvEscape=x=>'"'+String(x??'').replace(/^[=+@\-\t\r]/,"'$&").replaceAll('"','""')+'"';
   $('export').addEventListener('click',()=>{if(!current)return;const rows=[['start','end','path','kind','count'],...current.hits.map(h=>[current.range.start,current.range.end,h.path,h.event?'event':'page',h.count])];const blob=new Blob([rows.map(r=>r.map(csvEscape).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob);const a=el('a');a.href=url;a.download='portfolio-analytics-'+current.range.end+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);});
   function exclusion(){try{const off=localStorage.getItem(FLAG)==='1';$('exclude').textContent=off?'Incluir este navegador':'Excluir este navegador';$('exclude-state').textContent=off?'Excluido de las próximas visitas en este navegador.':'Este navegador puede generar visitas.';return off;}catch{$('exclude').disabled=true;$('exclude-state').textContent='El navegador no permite guardar esta preferencia.';return false;}}
   $('exclude').addEventListener('click',()=>{try{if(exclusion())localStorage.removeItem(FLAG);else localStorage.setItem(FLAG,'1');exclusion();}catch{}});
-  addEventListener('storage',e=>{if(e.key===FLAG)exclusion();});
+  addEventListener('storage',e=>{if(e.key===FLAG)exclusion();if(e.key===SAVED_KEY&&!e.newValue&&remember)clear(false);});
   addEventListener('resize',()=>{if(current)draw(daily(counts(current.hits),current.range));});
-  addEventListener('pagehide',()=>{if(token)clear();});
+  addEventListener('pagehide',()=>{if(token)clear(false);});
   document.querySelectorAll('.rail nav a').forEach(a=>a.addEventListener('click',()=>document.querySelectorAll('.rail nav a').forEach(x=>x.classList.toggle('selected',x===a))));
-  setDates(30);exclusion();
+  addEventListener('pageshow',e=>{if(e.persisted)autoConnect();});
+  setDates(30);exclusion();autoConnect();
 })();

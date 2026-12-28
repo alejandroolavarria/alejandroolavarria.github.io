@@ -7,8 +7,8 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://alejandroolavarria.goatcounter.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Portfolio Intelligence | Alejandro Olavarría</title>
-<link rel="stylesheet" href="./dashboard.css">
-<script defer src="./dashboard.js?v=20261228-retry"></script>
+<link rel="stylesheet" href="./dashboard.css?v=20261228-remember">
+<script defer src="./dashboard.js?v=20261228-remember"></script>
 </head>
 <body>
 <aside class="rail">
@@ -19,8 +19,8 @@
 <main>
 <header class="top"><div><p class="eyebrow">ALEJANDRO OLAVARRÍA · PORTFOLIO</p><h1>Website analytics</h1><p class="sub">Actividad, alcance y rendimiento de tu portfolio profesional.</p></div><div class="status" id="status" role="status">Sin conexión</div></header>
 <section class="setup panel" id="setup">
-<div><h2>Conecta tus estadísticas</h2><p>En GoatCounter, abre el menú de tu usuario → API → crea una clave con permiso <strong>Read statistics</strong> únicamente. Introduce la clave aquí; no se guarda en GitHub ni en el navegador al cerrar o recargar esta página.</p><a href="https://alejandroolavarria.goatcounter.com/" target="_blank" rel="noopener noreferrer">Abrir GoatCounter ↗</a></div>
-<form id="connect"><label for="token">Clave de solo lectura</label><div class="inputrow"><input id="token" type="password" placeholder="API token" autocomplete="off" spellcheck="false" required><button type="submit">Conectar</button></div><p id="error" role="alert"></p></form>
+<div><h2>Conecta tus estadísticas</h2><p>En GoatCounter, abre el menú de tu usuario → API → crea una clave con permiso <strong>Read statistics</strong> únicamente. Introduce la clave una vez y marca la opción de recordar si utilizas un navegador personal. La clave nunca se guarda en GitHub.</p><a href="https://alejandroolavarria.goatcounter.com/" target="_blank" rel="noopener noreferrer">Abrir GoatCounter ↗</a></div>
+<form id="connect"><label for="token">Clave de solo lectura</label><div class="inputrow"><input id="token" type="password" placeholder="API token" autocomplete="off" spellcheck="false" required><button type="submit">Conectar</button></div><label class="remember-option" for="remember"><input id="remember" type="checkbox"> Recordar este navegador y conectar automáticamente</label><p id="error" role="alert"></p></form>
 </section>
 <section class="filters panel" id="overview">
 <div class="period"><button data-days="7">7 días</button><button data-days="30" class="selected">30 días</button><button data-days="90">90 días</button><button data-days="365">365 días</button></div>
@@ -47,7 +47,7 @@
 <article class="panel"><h2>Profundidad y permanencia</h2><div id="engagement-table" class="empty tablewrap">Sin datos</div></article>
 <article class="panel"><h2>Navegación y contenido</h2><div id="interactions" class="bars empty">Sin datos</div></article>
 </div><div class="two"><article class="panel"><h2>Rendimiento técnico</h2><p>Tiempo hasta DOM listo; intervalos aproximados. Los errores se contabilizan sin mensajes ni URLs.</p><div id="performance-table" class="empty tablewrap">Sin datos</div></article><article class="panel"><h2>Idiomas seleccionados</h2><div id="languages" class="bars empty">Sin datos</div></article></div></section>
-<section id="settings" class="panel settings"><div><h2>Excluir tus visitas</h2><p>Activa este ajuste en cada navegador habitual. Los navegadores de automatización identificables también se excluyen. No permite clasificar retrospectivamente visitas anteriores ni garantiza detectar todos los bots.</p><button id="exclude" class="secondary">Excluir este navegador</button><p id="exclude-state" role="status"></p></div><div><h2>Privacidad de las estadísticas</h2><p>La interfaz está alojada en GitHub Pages; solo una clave autorizada permite consultar las cifras. No se envían a ningún servidor distinto de GoatCounter. Revisa que el panel de GoatCounter no esté configurado como público.</p><div class="actions"><button id="export" class="secondary" disabled>Exportar CSV</button><button id="disconnect" class="secondary" disabled>Desconectar</button></div></div></section>
+<section id="settings" class="panel settings"><div><h2>Excluir tus visitas</h2><p>Activa este ajuste en cada navegador habitual. Los navegadores de automatización identificables también se excluyen. No permite clasificar retrospectivamente visitas anteriores ni garantiza detectar todos los bots.</p><button id="exclude" class="secondary">Excluir este navegador</button><p id="exclude-state" role="status"></p></div><div><h2>Privacidad de las estadísticas</h2><p>La interfaz está alojada en GitHub Pages; solo una clave autorizada permite consultar las cifras. No se envían a ningún servidor distinto de GoatCounter. Si eliges recordar la clave, se conserva en el almacenamiento local de este navegador hasta que la olvides o borres los datos del sitio. Utiliza esta opción solo en dispositivos de confianza. Revisa que el panel de GoatCounter no esté configurado como público.</p><div class="actions"><button id="export" class="secondary" disabled>Exportar CSV</button><button id="disconnect" class="secondary" disabled>Desconectar y olvidar clave</button></div><p id="remember-state" role="status"></p></div></section>
 <footer>Portfolio Intelligence · GoatCounter API · <span id="updated">Sin actualización</span></footer>
 </main>
 </body>
