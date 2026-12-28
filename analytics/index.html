@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://alejandroolavarria.goatcounter.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Portfolio Intelligence | Alejandro Olavarría</title>
+<link rel="stylesheet" href="./dashboard.css">
+<script defer src="./dashboard.js"></script>
+</head>
+<body>
+<aside class="rail">
+<a class="brand" href="/"><span class="mark">AO</span><span>Portfolio<br><strong>Intelligence</strong></span></a>
+<nav aria-label="Panel de analíticas"><a class="selected" href="#overview">Resumen</a><a href="#projects">Proyectos</a><a href="#audience">Audiencia</a><a href="#engagement">Interacciones</a><a href="#settings">Configuración</a></nav>
+<a class="back" href="/" target="_blank" rel="noopener noreferrer">↗ Abrir portfolio</a>
+</aside>
+<main>
+<header class="top"><div><p class="eyebrow">ALEJANDRO OLAVARRÍA · PORTFOLIO</p><h1>Website analytics</h1><p class="sub">Actividad, alcance y rendimiento de tu portfolio profesional.</p></div><div class="status" id="status" role="status">Sin conexión</div></header>
+<section class="setup panel" id="setup">
+<div><h2>Conecta tus estadísticas</h2><p>En GoatCounter, abre el menú de tu usuario → API → crea una clave con permiso <strong>Read statistics</strong> únicamente. Introduce la clave aquí; no se guarda en GitHub ni en el navegador al cerrar o recargar esta página.</p><a href="https://alejandroolavarria.goatcounter.com/" target="_blank" rel="noopener noreferrer">Abrir GoatCounter ↗</a></div>
+<form id="connect"><label for="token">Clave de solo lectura</label><div class="inputrow"><input id="token" type="password" placeholder="API token" autocomplete="off" spellcheck="false" required><button type="submit">Conectar</button></div><p id="error" role="alert"></p></form>
+</section>
+<section class="filters panel" id="overview">
+<div class="period"><button data-days="7">7 días</button><button data-days="30" class="selected">30 días</button><button data-days="90">90 días</button><button data-days="365">365 días</button></div>
+<div class="dates"><label>Desde <input id="start" type="date"></label><label>Hasta <input id="end" type="date"></label><button id="refresh" disabled>Actualizar</button></div>
+</section>
+<div class="kpis">
+<article class="panel kpi"><span>Visitas a páginas</span><strong id="visits">—</strong><small id="delta">Sin datos conectados</small></article>
+<article class="panel kpi"><span>Visitas a proyectos</span><strong id="project-visits">—</strong><small>4 proyectos destacados</small></article>
+<article class="panel kpi"><span>Clics de descarga CV</span><strong id="cv">—</strong><small>Intención de descarga</small></article>
+<article class="panel kpi"><span>Clics de contacto</span><strong id="contact">—</strong><small>LinkedIn + correo</small></article>
+</div>
+<section class="panel graph"><div class="panelhead"><div><h2>Evolución del tráfico</h2><p>Visitas contabilizadas por página y día; no visitantes únicos globales.</p></div><span class="legend">● Visitas</span></div><div id="chart" class="chart empty">Conecta GoatCounter para ver la evolución.</div><details><summary>Ver datos diarios</summary><div id="daily-table"></div></details></section>
+<section class="two" id="projects">
+<article class="panel"><div class="panelhead"><div><h2>Rendimiento de proyectos</h2><p>Visitas por caso de estudio</p></div></div><div id="project-list" class="bars empty">Sin datos</div></article>
+<article class="panel"><div class="panelhead"><div><h2>Páginas más visitadas</h2><p>Portfolio y CV incluidos</p></div></div><div id="pages" class="bars empty">Sin datos</div></article>
+</section>
+<section id="audience"><div class="section-title"><h2>Audiencia y adquisición</h2><p>Procedencia agregada comunicada por GoatCounter.</p></div><div class="two">
+<article class="panel"><h2>Fuentes de tráfico</h2><div id="toprefs" class="bars empty">Sin datos</div></article>
+<article class="panel"><h2>Países y regiones</h2><div id="locations" class="bars empty">Sin datos</div></article>
+<article class="panel"><h2>Campañas UTM</h2><div id="campaigns" class="bars empty">Sin datos</div></article>
+<article class="panel"><h2>Dispositivos y sistemas</h2><div class="mini-grid"><div><h3>Sistemas</h3><div id="systems" class="bars empty">Sin datos</div></div><div><h3>Navegadores</h3><div id="browsers" class="bars empty">Sin datos</div></div></div></article>
+</div></section>
+<section id="engagement"><div class="section-title"><h2>Interacciones</h2><p>Eventos anónimos por página. Los hitos de tiempo indican página visible y enfocada, no atención humana medida.</p></div><div class="two">
+<article class="panel"><h2>Profundidad y permanencia</h2><div id="engagement-table" class="empty tablewrap">Sin datos</div></article>
+<article class="panel"><h2>Navegación y contenido</h2><div id="interactions" class="bars empty">Sin datos</div></article>
+</div><div class="two"><article class="panel"><h2>Rendimiento técnico</h2><p>Tiempo hasta DOM listo; intervalos aproximados. Los errores se contabilizan sin mensajes ni URLs.</p><div id="performance-table" class="empty tablewrap">Sin datos</div></article><article class="panel"><h2>Idiomas seleccionados</h2><div id="languages" class="bars empty">Sin datos</div></article></div></section>
+<section id="settings" class="panel settings"><div><h2>Excluir tus visitas</h2><p>Activa este ajuste en cada navegador habitual. Los navegadores de automatización identificables también se excluyen. No permite clasificar retrospectivamente visitas anteriores ni garantiza detectar todos los bots.</p><button id="exclude" class="secondary">Excluir este navegador</button><p id="exclude-state" role="status"></p></div><div><h2>Privacidad de las estadísticas</h2><p>La interfaz está alojada en GitHub Pages; solo una clave autorizada permite consultar las cifras. No se envían a ningún servidor distinto de GoatCounter. Revisa que el panel de GoatCounter no esté configurado como público.</p><div class="actions"><button id="export" class="secondary" disabled>Exportar CSV</button><button id="disconnect" class="secondary" disabled>Desconectar</button></div></div></section>
+<footer>Portfolio Intelligence · GoatCounter API · <span id="updated">Sin actualización</span></footer>
+</main>
+</body>
+</html>
