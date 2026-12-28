@@ -1,0 +1,10 @@
+Copyright © 2026 Alejandro Olavarría Otálora. All rights reserved.
+
+Original portfolio text, presentation, visual design and source code authored by Alejandro Olavarría Otálora are not offered under an open-source or open-content licence. No permission is granted to reproduce, adapt, redistribute, rebrand, or use these original materials to create a competing or derivative personal portfolio, or to collect them for automated AI training, retrieval or reconstruction, without the rights holder's prior permission.
+
+Ordinary viewing, indexing by conventional search engines, linking to the public portfolio, and printing its provided summary for legitimate recruitment or personal reference are permitted. These restrictions do not override permissions or exceptions provided by applicable law.
+
+Third-party names, trademarks, logos, photographs, libraries, and team or institutional work remain subject to their respective owners' rights, licences and attributions. This notice does not claim ownership of those materials or alter their existing licences.
+
+Original publication: https://alejandroolavarria.github.io/
+Contact: through the portfolio's contact section.

@@ -1,6 +1,7 @@
 # Alejandro Olavarria - public portfolio
 # Non-consent to automated AI collection, training and AI indexing.
 # This is a crawler preference, not an HTTP access-control mechanism.
+# Agentic browsers may require server-level controls; GitHub Pages cannot enforce them.
 
 User-agent: GPTBot
 User-agent: OAI-SearchBot
@@ -8,6 +9,7 @@ User-agent: ChatGPT-User
 User-agent: ClaudeBot
 User-agent: Claude-SearchBot
 User-agent: Claude-User
+User-agent: Claude-Agent
 User-agent: Google-Extended
 User-agent: GoogleOther
 User-agent: GoogleOther-Image
