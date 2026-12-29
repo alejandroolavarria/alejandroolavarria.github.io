@@ -29,7 +29,17 @@
     if(length>366)throw new Error('Selecciona como máximo 366 días.');
     return {start,end,length};
   }
-  async function get(path, dates, extra={}, key=token){
+  const wait = ms => new Promise(resolve=>setTimeout(resolve,ms));
+  // One queue for all API reads (including retries and pagination). A browser
+  // may also send an OPTIONS preflight, so leave a conservative gap.
+  let apiQueue=Promise.resolve();
+  function get(path,dates,extra={},key=token){
+    const run=generation;
+    const job=apiQueue.then(()=>{if(run!==generation)throw new Error('Consulta cancelada.');return requestStats(path,dates,extra,key);});
+    apiQueue=job.then(()=>{},()=>{}).then(()=>wait(750));
+    return job;
+  }
+  async function requestStats(path, dates, extra={}, key=token){
     const u=new URL(path,API);
     for(const [k,v] of Object.entries({...dates,...extra})) if(k!=='length') {
       // GoatCounter interprets date-only end values as midnight.
@@ -37,12 +47,16 @@
       u.searchParams.set(k,dateOnly&&k==='start'?v+'T00:00:00Z':dateOnly&&k==='end'?v+'T23:59:59Z':String(v));
     }
     const request = () => fetch(u,{headers:{Authorization:'Bearer '+key,Accept:'application/json','Content-Type':'application/json'},cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(20000)});
-    let r=await request();
-    // GoatCounter issue #948: first use of a new or idle token can return 404.
-    // Retry an idempotent read once, never change the token or ingest fake data.
-    if ([404,500,502,503,504].includes(r.status)) {
-      await new Promise(resolve=>setTimeout(resolve,700));
-      r=await request();
+    let r;
+    for(let attempt=0;attempt<3;attempt++){
+      try{r=await request();}
+      catch(error){if(attempt===2)throw error;await wait(1500*(attempt+1));continue;}
+      // Retry transient errors, including the first-use 404 and rate limiting.
+      if(![404,429,500,502,503,504].includes(r.status)||attempt===2)break;
+      const header=r.headers?.get('Retry-After')||r.headers?.get('X-Rate-Limit-Reset');
+      const seconds=Number(header);
+      const advised=header&&Number.isFinite(seconds)?seconds*1000:header?Date.parse(header)-Date.now():0;
+      await wait(Math.min(30000,Math.max(1500*(attempt+1),Number.isFinite(advised)?advised:0)));
     }
     if(!r.ok){const error=new Error(r.status===401||r.status===403?'Clave no válida o sin permiso Read statistics.':r.status===404?'GoatCounter sigue devolviendo HTTP 404 tras reintentar. Comprueba que la clave tenga acceso a alejandroolavarria.goatcounter.com y vuelve a conectar.':'GoatCounter respondió HTTP '+r.status+' ('+path+').');error.httpStatus=r.status;throw error;}
     return r.json();
@@ -82,13 +96,16 @@
     const rows=daily(h,data.range);draw(rows);table('daily-table',['Fecha','Visitas'],rows.map(r=>[r.day,r.count]));
     bars('project-list',projects.map(p=>({name:p[2],count:v(p[0])})).sort((a,b)=>b.count-a.count));
     bars('pages',allPages.map(p=>({name:p[2],count:v(p[0])})).sort((a,b)=>b.count-a.count));
-    for(const name of ['toprefs','locations','campaigns','systems','browsers'])bars(name,data.dimensions[name]||[],data.dimensions[name]===null?'No se pudo consultar esta dimensión.':'Sin datos en este intervalo.');
+    for(const name of ['toprefs','locations','campaigns','systems','browsers']){
+      const rows=data.dimensions[name];
+      bars(name,rows||[],rows===null?'No se pudo consultar: '+(data.dimensionErrors[name]||'error de API')+'. Pulsa Actualizar para reintentar.':'Sin datos en este intervalo.');
+    }
     table('engagement-table',['Página','50%','90%','30 s','60 s','180 s'],allPages.map(p=>[p[2],...['scroll-50-','scroll-90-','engaged-30-','engaged-60-','engaged-180-'].map(k=>e.get(k+p[1])||0)]));
     const labels={'cv-download':'Descarga CV','contact-linkedin':'LinkedIn','contact-email':'Correo','gallery-culture':'Galería Deloitte','gallery-nature':'Galería naturaleza','expand-deloitte-culture':'Abrir People & Culture','expand-contributions-lubrizol':'Contribuciones Lubrizol','expand-contributions-deloitte':'Contribuciones Deloitte'};
     table('performance-table',['Página','< 1 s','1–3 s','≥ 3 s','Error JS'],allPages.map(p=>[p[2],...['speed-fast-','speed-medium-','speed-slow-','error-js-'].map(k=>e.get(k+p[1])||0)]));
     bars('languages',[['en','English'],['es','Español'],['fr','Français'],['de','Deutsch'],['zh-CN','简体中文'],['ar','العربية']].map(([key,name])=>({name,count:e.get('language-'+key)||0})));
     const interactions=[...e].filter(([key])=>!['scroll-','engaged-','speed-','error-js-','language-'].some(prefix=>key.startsWith(prefix))).map(([key,count])=>({name:labels[key]||key.replace(/^(view-section|section|project|expand|language|gallery)-/,(_,s)=>({ 'view-section':'Vista: ',section:'Navegación: ',project:'Proyecto: ',expand:'Abrir: ',language:'Idioma: ',gallery:'Galería: '})[s]).replaceAll('-',' '),count})).sort((a,b)=>b.count-a.count);
-    bars('interactions',interactions);
+    bars('interactions',interactions,'Todavía no hay eventos de navegación o contenido registrados en este intervalo. Tus visitas excluidas no generan eventos.');
   }
   async function hitsFor(r,key){
     const collected=[],seen=new Set();let more=true;
@@ -121,15 +138,16 @@
       const r=range();
       const p={start:offset(r.start,-r.length),end:offset(r.start,-1)};
       const hits=await hitsFor(r,key);
-      const pageIDs=counts(hits).map(h=>h.path_id).filter(x=>Number.isInteger(x));
+      const pageIDs=[...new Set(counts(hits).map(h=>h.path_id).filter(x=>Number.isInteger(x)))];
       const kinds=['toprefs','locations','campaigns','systems','browsers'];
-      const jobs=[hitsFor(p,key),...kinds.map(k=>pageIDs.length?get('stats/'+k,r,{limit:30,include_paths:pageIDs.join(',')},key):Promise.resolve({stats:[]}))];
+      const jobs=[hitsFor(p,key),...kinds.map(k=>pageIDs.length?get('stats/'+k,r,{limit:30,include_paths:pageIDs.join(',')},key).then(response=>{if(response.stats!==null&&!Array.isArray(response.stats))throw new Error('Respuesta inesperada');return {stats:response.stats||[]};}):Promise.resolve({stats:[]}))];
       const results=await Promise.allSettled(jobs);
       if(run!==generation)return;
       const dimensions=Object.fromEntries(kinds.map((k,i)=>[k,results[i+1].status==='fulfilled'?(results[i+1].value.stats||[]):null]));
-      current={range:r,hits,previous:results[0].status==='fulfilled'?results[0].value:null,dimensions};
+      const dimensionErrors=Object.fromEntries(kinds.map((k,i)=>{const e=results[i+1].reason;return [k,e?.httpStatus?'HTTP '+e.httpStatus:e instanceof TypeError?'conexión o bloqueo del navegador':e?.name==='TimeoutError'?'tiempo de espera agotado':'respuesta no disponible'];}));
+      current={range:r,hits,previous:results[0].status==='fulfilled'?results[0].value:null,dimensions,dimensionErrors};
       render(current);savePreference(key);$('setup').hidden=true;$('token').value='';$('disconnect').disabled=false;$('export').disabled=false;
-      $('updated').textContent='Actualizado: '+new Date().toLocaleString('es-ES');status(Object.values(dimensions).some(x=>x===null)?'Conectado · datos parciales':'Conectado',true);
+      $('updated').textContent='Actualizado: '+new Date().toLocaleString('es-ES');status((results[0].status!=='fulfilled'||Object.values(dimensions).some(x=>x===null))?'Conectado · datos parciales':'Conectado',true);
     }catch(error){
       if(run!==generation)return;
       if(error.httpStatus===401||error.httpStatus===403){forgetKey();clear(false);$('remember-state').textContent='La clave anterior ya no es válida.';}
